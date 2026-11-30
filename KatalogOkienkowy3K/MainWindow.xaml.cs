@@ -43,15 +43,51 @@ namespace KatalogOkienkowy3K
             //stackpanel musi miec x:Name żeby to zadziałało
             //GlownyStackPanel.Children.Add(dopisek);
         }
+        private void AktualizujStatystyki()
+        {
+            EtykietaLiczbaProduktow.Text = produkty.Count.ToString();
+            EtykietaWartoscMagazynu.Text = $"{Produkt.ObliczWartoscMagazynu(produkty):f2} zł";
+        }
 
         private void ZamknijOkno(object sender, RoutedEventArgs e)
         {
-            Close();
+            MessageBoxResult result = MessageBox.Show("Czy na pewno chcesz zamknąć okno?", "Potwierdzenie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if(result == MessageBoxResult.No)
+            {
+                return;
+            }
+            if (result == MessageBoxResult.Yes)
+            {
+                Close();
+            }
         }
 
         private void UsunProdukt(object sender, RoutedEventArgs e)
         {
-            produkty.RemoveAt(produkty.Count - 1); // Usuwa ostatni produkt z listy
+
+            if(produkty.Count > 0)
+            {
+                MessageBoxResult result = MessageBox.Show($"Czy na pewno chcesz usunąć {produkty[produkty.Count - 1].Nazwa} produkt z listy?", "Potwierdzenie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
+                {
+                    produkty.RemoveAt(produkty.Count - 1); // Usuwa ostatni produkt z listy
+                    AktualizujStatystyki();
+                }
+                else
+                {
+                    return;
+                }
+            }
+            if(produkty.Count == 0)
+            {
+                MessageBox.Show("Nie ma już produktów do usunięcia.", "Informacja", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                PrzyciskUsun.Visibility = Visibility.Collapsed;
+                PrzyciskUsun.IsEnabled = false; // Wyłącza okno, aby nie można było go zamknąć
+            }
+            
         }
+
+        
     }
 }
