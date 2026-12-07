@@ -46,17 +46,17 @@
             </Grid.ColumnDefinitions>
             <!-- nazwa produktu -->
             <TextBlock Grid.Row="0" Grid.Column="0" Text="Nazwa produktu:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10" TextChanged="ZmianaTekstu"/>
             <!-- cena produktu -->
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Cena:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10" TextChanged="CenaProduktu"/>
             <!-- ilość produktu -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="Ilość:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10" TextChanged="IloscProduktu"/>
             <!-- kategoria produktu -->
             <TextBlock Grid.Row="3" Grid.Column="0" 
                        Text="Kategoria:" VerticalAlignment="Center"/>
-            <ComboBox x:Name="ComboBoxKategoriaProduktu" Grid.Row="3" Grid.Column="1" Margin="0 10">
+            <ComboBox x:Name="ComboBoxKategoriaProduktu" Grid.Row="3" Grid.Column="1" Margin="0 10" SelectionChanged="NowyProduktZmianaKategorii">
                 <ComboBoxItem Content="Procesory"/>
                 <ComboBoxItem Content="Karty graficzne"/>
                 <ComboBoxItem Content="Płyty główne"/>
@@ -73,7 +73,7 @@
                     <TextBlock Text="Dodaj produkt" />
                 </StackPanel>
             </Button>
-
+            <TextBlock x:Name="EtykietaPodglad" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Bottom" Text="Podgląd" />
         </Grid>
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>
