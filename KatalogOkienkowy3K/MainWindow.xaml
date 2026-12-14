@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KatalogOkienkowy3K"
         mc:Ignorable="d"
-        Title="Katalog Okienkowy" Height="600" Width="800">
+        Title="Katalog Okienkowy" Height="600" Width="800" Closing="ZamykanieOkna">
     <!-- nowy layout w oparciu o grid -->
     <Grid Margin="10">
         <!-- trzy wiersze, w tym środkowy o dynamicznym rozmiarze -->
@@ -26,13 +26,14 @@
             FontWeight="Bold" />
         <!-- nowy guzik -->
         <Button x:Name="PrzyciskOdswiez" Grid.Row="0" Grid.Column="1" 
-                Content="Odśwież" Margin="0 10"/>
+                Content="Odśwież" Margin="0 10" Click="OdswiezStatystyki" />
         <!-- lista produktów - placeholder -->
         <TextBlock Grid.Row="1" Grid.Column="0"
                    Text="Tu pojawi się lista produktów"
                    FontSize="18"/>
         <Grid Grid.Row="1" Grid.Column="1">
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -66,13 +67,17 @@
             <!-- dostępność produktu -->
             <CheckBox x:Name="CheckBoxDostepnoscProduktu" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 10" 
                       Content="Produkt dostępny" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <Button x:Name="PrzyciskDodaj" Grid.Row="5" Grid.Column="0" Margin="0 10"
-                    Grid.ColumnSpan="2">
+            <Button x:Name="PrzyciskDodaj" Grid.Row="5" Grid.Column="0" Margin="0 10" 
+                    Grid.ColumnSpan="2" Click="DodajProdukt">
+                
                 <StackPanel Orientation="Horizontal">
                     <Image Source="pack://application:,,,/Images/plus.png" Width="16" Height="16" Margin="0,0,5,0" />
-                    <TextBlock Text="Dodaj produkt" />
+                    <TextBlock Text="Dodaj produkt"/>
                 </StackPanel>
             </Button>
+            <Button x:Name="PrzyciskWyczysc" Grid.Row="5" Grid.Column="1" Margin="5 10 0 10" Content="Wyczyść" Click="WyczyscKlik" />
+            <TextBlock x:Name="EtykietaKomunikat" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Foreground="Green" Margin="0 5" Text="" />
+            
             <TextBlock x:Name="EtykietaPodglad" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Bottom" Text="Podgląd" />
         </Grid>
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">

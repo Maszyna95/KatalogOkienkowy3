@@ -105,7 +105,6 @@ namespace KatalogOkienkowy3K
             if (ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
             {
                 string wybranaKategoria = wybranaPozycja.Content.ToString() ?? "Bez kategorii";
-                EtykietaPodglad.Text = $"Wybrano kategorię: {wybranaKategoria}";
                 GenerujPodglad();
             }
         }
@@ -171,17 +170,87 @@ namespace KatalogOkienkowy3K
             {
                 PrzyciskDodaj.IsEnabled = false; //jeżeli którekolwiek pole jest niepoprawne to wyłącz przycisk "Dodaj produkt"
             }
+            GenerujPodglad(); //generujemy podgląd produktu na bieżąco przy każdej zmianie w polach tekstowych
         }
         public void GenerujPodglad()
         {
             string podgladProduktu = string.Empty;
-            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}\n";
-            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text} zł\n";
-            podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}\n";
-            podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content}, ";
-            podgladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}\n";
+            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text},\n";
+            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text},\n";
+            podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text},\n";
+            podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content},\n";
+            podgladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
             EtykietaPodglad.Text = podgladProduktu;
         }
 
+        private void DodajProdukt(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(TextBoxNazwaProduktu.Text))
+            {
+                MessageBox.Show("Nazwa produktu nie może być pusta.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return; //jeżeli nazwa jest pusta to ten return wyjdzie z metody i nic dalej się nie wykona!
+            }
+            //jeśli jest ok to zapisujemy nazwę do zmiennej
+            string nazwa = TextBoxNazwaProduktu.Text;
+            //sprawdzamy cene - czy da się sparsować na double i czy jest nieujemna
+            if (double.TryParse(TextBoxCenaProduktu.Text, out double cena) == false || cena < 0)
+            {
+                MessageBox.Show("Cena produktu musi być liczbą nieujemną.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            //analogicznie sprawdzamy ilość - czy da się sparsować na int i czy jest nieujemna
+            if (int.TryParse(TextBoxIloscProduktu.Text, out int ilosc) == false || ilosc < 0)
+            {
+                MessageBox.Show("Ilość produktu musi być liczbą całkowitą nieujemną.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            //czytamy kategorie - jako content z comboboxitem na podstawie wybranego elementu comboboxa
+            if (ComboBoxKategoriaProduktu.SelectedItem is not ComboBoxItem wybranaPozycja)
+            {
+                MessageBox.Show("Nie wybrano kategorii produktu.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            //odczytujemy kategorię z wybranego elementu comboboxa
+            string kategoria = wybranaPozycja.Content.ToString() ?? "Brak kategorii";
+            //czytamy dostępność produktu z checkboxa
+            bool dostepny = CheckBoxDostepnoscProduktu.IsChecked == true;
+            //teraz w koncu mozemy sobie stworzyć nowy obiekt Produkt i dodać go do listy produktów
+            Produkt nowyProdukt = new Produkt(nazwa, cena, kategoria, ilosc);
+            nowyProdukt.Dostepny = dostepny; //brakująca dostępność ustawiana po utworzeniu obiektu
+            //dodajemy nowy produkt do listy produktów
+            produkty.Add(nowyProdukt);
+            AktualizujStatystyki(); //aktualizujemy statystyki po dodaniu produktu
+            wyczyscFormularz(); //wyczyść formularz po dodaniu produktu
+            
+        }
+        private void wyczyscFormularz()
+        {
+            TextBoxNazwaProduktu.Text = string.Empty;
+            TextBoxCenaProduktu.Text = string.Empty;
+            TextBoxIloscProduktu.Text = string.Empty;
+            ComboBoxKategoriaProduktu.SelectedIndex = -1; //ustawiamy brak wybranego elementu w comboboxie
+            CheckBoxDostepnoscProduktu.IsChecked = false; //ustawiamy checkbox na false
+            EtykietaPodglad.Text = string.Empty; //czyścimy podgląd produktu
+            PrzyciskDodaj.IsEnabled = false; //wyłączamy przycisk "Dodaj produkt" po wyczyszczeniu formularza
+            TextBoxNazwaProduktu.Focus(); //ustawiamy fokus na polu nazwy produktu po wyczyszczeniu formularza
+        }
+        private void OdswiezStatystyki(object sender, RoutedEventArgs e)
+        {
+            AktualizujStatystyki();
+        }
+        private void WyczyscKlik(object sender, RoutedEventArgs e)
+        {
+            wyczyscFormularz();
+            EtykietaKomunikat.Text = "";
+        }
+        private void CenaProduktu(object sender, TextChangedEventArgs e)
+        {
+
+        }
+
+        private void IloscProduktu(object sender, TextChangedEventArgs e)
+        {
+
+        }
     }
 }

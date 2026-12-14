@@ -26,6 +26,7 @@ namespace KatalogOkienkowy3K
         // to jest prywatne pole które przechowuje wartość ceny produktu
         private double _cena;
         //to jest publiczna właściwość (pole) która pozwala na KONTROLOWANY dostęp do prywatnego pola _cena
+        public bool Dostepny { get; set; } // dostępność produktu - można ustawić z zewnątrz
         public double Cena
         {
             get { return _cena; } //jeśli ktoś chce przeczytać cenę produktu, to zwracamy wartość prywatnego pola _cena - nie ma problemu
